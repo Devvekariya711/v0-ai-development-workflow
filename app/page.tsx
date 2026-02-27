@@ -1,6 +1,6 @@
 import { HeroSection } from "@/components/hero-section"
 import { WorkflowDiagram } from "@/components/workflow-diagram"
-import { HowV0Works } from "@/components/how-v0-works"
+import { HowV0Works, DeepDiveSection } from "@/components/how-v0-works"
 import { PhaseCards } from "@/components/phase-cards"
 import { PrinciplesSection } from "@/components/principles-section"
 import { ConsiderationsGrid } from "@/components/considerations-grid"
@@ -30,6 +30,12 @@ export default function Home() {
               Workflow
             </a>
             <a
+              href="#deep-dive"
+              className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Deep Dive
+            </a>
+            <a
               href="#phases"
               className="text-xs text-muted-foreground hover:text-foreground transition-colors"
             >
@@ -48,6 +54,7 @@ export default function Home() {
       <HeroSection />
       <WorkflowDiagram />
       <HowV0Works />
+      <DeepDiveSection />
       <PhaseCards />
       <PrinciplesSection />
       <ConsiderationsGrid />
