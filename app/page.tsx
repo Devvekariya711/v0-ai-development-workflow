@@ -1,0 +1,41 @@
+import { HeroSection } from "@/components/hero-section"
+import { WorkflowDiagram } from "@/components/workflow-diagram"
+import { HowV0Works } from "@/components/how-v0-works"
+import { PhaseCards } from "@/components/phase-cards"
+import { PrinciplesSection } from "@/components/principles-section"
+import { ConsiderationsGrid } from "@/components/considerations-grid"
+import { RuleSection, Footer } from "@/components/rule-and-footer"
+
+export default function Home() {
+  return (
+    <main className="min-h-screen bg-background text-foreground">
+      {/* Navigation */}
+      <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl">
+        <div className="max-w-6xl mx-auto flex items-center justify-between px-6 h-14">
+          <div className="flex items-center gap-2">
+            <div className="w-7 h-7 rounded-md bg-primary/20 flex items-center justify-center">
+              <span className="text-xs font-mono font-bold text-primary">{'>'}_</span>
+            </div>
+            <span className="font-bold text-foreground">Dev Playbook</span>
+          </div>
+          <div className="hidden md:flex items-center gap-6">
+            <a href="#workflow" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Workflow</a>
+            <a href="#phases" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Phases</a>
+            <a href="#" className="text-sm px-3 py-1.5 rounded-md bg-primary text-primary-foreground font-medium transition-colors hover:bg-primary/90">
+              Get Started
+            </a>
+          </div>
+        </div>
+      </nav>
+
+      <HeroSection />
+      <WorkflowDiagram />
+      <HowV0Works />
+      <PhaseCards />
+      <PrinciplesSection />
+      <ConsiderationsGrid />
+      <RuleSection />
+      <Footer />
+    </main>
+  )
+}
