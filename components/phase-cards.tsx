@@ -2,8 +2,19 @@
 
 import { useState } from "react"
 import {
-  FileText, Server, Palette, Code, Map, RefreshCw, Plug, ShieldCheck,
-  ChevronDown, Copy, Check, ArrowRight
+  FileText,
+  Server,
+  Palette,
+  Code,
+  Map,
+  RefreshCw,
+  Plug,
+  ShieldCheck,
+  ChevronDown,
+  Copy,
+  Check,
+  ArrowRight,
+  Sparkles,
 } from "lucide-react"
 
 interface Phase {
@@ -16,6 +27,7 @@ interface Phase {
   keyOutputs: string[]
   bestPractices: string[]
   promptTemplate: string
+  accentColor: string
 }
 
 const phases: Phase[] = [
@@ -25,8 +37,16 @@ const phases: Phase[] = [
     purpose: "Convert raw idea into structured clarity.",
     icon: FileText,
     aiRole: "Senior Product Manager",
-    promptSummary: "Transform your one-line idea into a full Product Requirement Document.",
-    keyOutputs: ["Problem statement", "Target user", "Core user flows", "MVP feature scope", "Success metrics"],
+    accentColor: "text-primary",
+    promptSummary:
+      "Transform your one-line idea into a full Product Requirement Document. This is the foundation — every subsequent step depends on this output.",
+    keyOutputs: [
+      "Problem statement",
+      "Target user persona",
+      "Core user flows",
+      "MVP feature scope",
+      "Success metrics",
+    ],
     bestPractices: [
       "Keep it focused on a usable V1 — resist feature creep",
       "Define the problem before the solution",
@@ -41,8 +61,18 @@ const phases: Phase[] = [
     purpose: "Translate product clarity into technical clarity.",
     icon: Server,
     aiRole: "Senior Backend Architect",
-    promptSummary: "Convert the PRD into system architecture and stack decisions.",
-    keyOutputs: ["System architecture overview", "Frontend responsibilities", "Backend responsibilities", "Database schema direction", "Auth strategy", "API structure", "Tech stack recommendation"],
+    accentColor: "text-chart-2",
+    promptSummary:
+      "Convert the PRD into system architecture, stack decisions, and technical specifications.",
+    keyOutputs: [
+      "System architecture overview",
+      "Frontend responsibilities",
+      "Backend responsibilities",
+      "Database schema direction",
+      "Auth strategy",
+      "API structure",
+      "Tech stack recommendation",
+    ],
     bestPractices: [
       "Optimize for long-term stability",
       "Avoid overengineering — build for the current scale",
@@ -57,8 +87,16 @@ const phases: Phase[] = [
     purpose: "Translate product thinking into UI direction.",
     icon: Palette,
     aiRole: "Senior UX Designer",
-    promptSummary: "Create complete screen breakdowns and component hierarchy from your PRD.",
-    keyOutputs: ["Screen list", "Layout hierarchy per screen", "Component breakdown", "Navigation flow", "Responsive behavior notes"],
+    accentColor: "text-chart-5",
+    promptSummary:
+      "Create complete screen breakdowns, component hierarchy, and responsive behavior from your PRD.",
+    keyOutputs: [
+      "Screen list",
+      "Layout hierarchy per screen",
+      "Component breakdown",
+      "Navigation flow",
+      "Responsive behavior notes",
+    ],
     bestPractices: [
       "Keep UI minimal, clean, and scalable",
       "Prioritize usability over decoration",
@@ -73,8 +111,16 @@ const phases: Phase[] = [
     purpose: "Convert UI design into clean React components.",
     icon: Code,
     aiRole: "React / React Native Expert",
-    promptSummary: "Transform design screens into reusable, type-safe component code.",
-    keyOutputs: ["Clean, reusable components", "Proper file separation", "Type-safe structure", "Style system (Tailwind/StyleSheet)", "Accessibility built-in"],
+    accentColor: "text-chart-3",
+    promptSummary:
+      "Transform design screens into reusable, type-safe component code with proper file separation.",
+    keyOutputs: [
+      "Clean, reusable components",
+      "Proper file separation",
+      "Type-safe structure",
+      "Style system (Tailwind/StyleSheet)",
+      "Accessibility built-in",
+    ],
     bestPractices: [
       "Follow component-driven development",
       "Keep components small and focused",
@@ -89,8 +135,16 @@ const phases: Phase[] = [
     purpose: "Create structured execution roadmap before wiring backend.",
     icon: Map,
     aiRole: "Senior Software Architect",
-    promptSummary: "Scan your codebase and create a step-by-step implementation roadmap.",
-    keyOutputs: ["Backend wiring order", "State management plan", "Data flow mapping", "Risk areas", "Dependency order"],
+    accentColor: "text-chart-4",
+    promptSummary:
+      "Scan your codebase and create a step-by-step implementation roadmap with risk assessment.",
+    keyOutputs: [
+      "Backend wiring order",
+      "State management plan",
+      "Data flow mapping",
+      "Risk areas",
+      "Dependency order",
+    ],
     bestPractices: [
       "Optimize for controlled execution",
       "Identify risks before they become blockers",
@@ -105,8 +159,16 @@ const phases: Phase[] = [
     purpose: "Clean UI code before connecting backend.",
     icon: RefreshCw,
     aiRole: "Senior Code Reviewer",
-    promptSummary: "Analyze frontend code for reusability, naming, coupling, and performance issues.",
-    keyOutputs: ["Reusability issues identified", "Naming inconsistencies", "Component coupling analysis", "Performance risks", "Technical debt assessment"],
+    accentColor: "text-destructive",
+    promptSummary:
+      "Analyze frontend code for reusability, naming, coupling, and performance issues before backend wiring.",
+    keyOutputs: [
+      "Reusability issues identified",
+      "Naming inconsistencies",
+      "Component coupling analysis",
+      "Performance risks",
+      "Technical debt assessment",
+    ],
     bestPractices: [
       "Do not rewrite everything — be precise",
       "Focus on structural improvements over cosmetic changes",
@@ -121,8 +183,16 @@ const phases: Phase[] = [
     purpose: "Connect frontend to backend cleanly.",
     icon: Plug,
     aiRole: "Backend Integration Specialist",
-    promptSummary: "Create API connection structure, service layers, error handling, and security rules.",
-    keyOutputs: ["API connection structure", "Service layer pattern", "Error handling strategy", "Loading state logic", "Security enforcement rules"],
+    accentColor: "text-primary",
+    promptSummary:
+      "Create API connection structure, service layers, error handling, and security enforcement.",
+    keyOutputs: [
+      "API connection structure",
+      "Service layer pattern",
+      "Error handling strategy",
+      "Loading state logic",
+      "Security enforcement rules",
+    ],
     bestPractices: [
       "Avoid quick hacks — design for stability",
       "Implement proper error handling from day one",
@@ -137,8 +207,16 @@ const phases: Phase[] = [
     purpose: "Stress test before launch.",
     icon: ShieldCheck,
     aiRole: "Senior Systems Architect",
-    promptSummary: "Simulate load and identify performance bottlenecks, cost risks, and security gaps.",
-    keyOutputs: ["Performance bottlenecks", "Cost risk areas", "Data consistency issues", "Security gaps", "Scalability assessment"],
+    accentColor: "text-chart-2",
+    promptSummary:
+      "Simulate user load and identify performance bottlenecks, cost risks, and security gaps.",
+    keyOutputs: [
+      "Performance bottlenecks",
+      "Cost risk areas",
+      "Data consistency issues",
+      "Security gaps",
+      "Scalability assessment",
+    ],
     bestPractices: [
       "Be critical — assume growth from day one",
       "Simulate realistic user loads (1K, 10K users)",
@@ -161,11 +239,15 @@ function CopyButton({ text }: { text: string }) {
   return (
     <button
       onClick={handleCopy}
-      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded-md bg-secondary border border-border text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors"
+      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-mono rounded-md bg-secondary/80 border border-border/60 text-muted-foreground hover:text-foreground hover:border-primary/30 transition-all active:scale-95"
       aria-label="Copy prompt template"
     >
-      {copied ? <Check className="w-3 h-3" /> : <Copy className="w-3 h-3" />}
-      {copied ? "Copied" : "Copy Prompt"}
+      {copied ? (
+        <Check className="w-3 h-3 text-chart-2" />
+      ) : (
+        <Copy className="w-3 h-3" />
+      )}
+      {copied ? "Copied!" : "Copy Prompt"}
     </button>
   )
 }
@@ -175,68 +257,93 @@ function PhaseCard({ phase }: { phase: Phase }) {
   const Icon = phase.icon
 
   return (
-    <div className="group rounded-xl border border-border bg-card transition-all hover:border-primary/30">
+    <div
+      className={`group rounded-xl border transition-all duration-300 ${
+        expanded
+          ? "border-primary/30 bg-card shadow-lg shadow-primary/[0.02]"
+          : "border-border/60 bg-card/60 hover:border-border hover:bg-card/80"
+      }`}
+    >
       <button
         onClick={() => setExpanded(!expanded)}
-        className="w-full flex items-center gap-4 md:gap-6 p-5 md:p-6 text-left"
+        className="w-full flex items-center gap-4 md:gap-5 p-5 md:p-6 text-left"
         aria-expanded={expanded}
       >
         {/* Step number */}
-        <div className="flex-shrink-0 w-10 h-10 md:w-12 md:h-12 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
-          <span className="text-sm md:text-base font-bold font-mono text-primary">{String(phase.step).padStart(2, "0")}</span>
+        <div className="flex-shrink-0 w-11 h-11 rounded-lg bg-primary/8 border border-primary/15 flex items-center justify-center">
+          <span className="text-sm font-bold font-mono text-primary">
+            {String(phase.step).padStart(2, "0")}
+          </span>
         </div>
 
         {/* Content */}
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2">
-            <Icon className="w-4 h-4 text-primary flex-shrink-0" />
-            <h3 className="font-bold text-foreground truncate">{phase.title}</h3>
+            <Icon className={`w-4 h-4 flex-shrink-0 ${phase.accentColor}`} />
+            <h3 className="font-bold text-foreground text-sm truncate">
+              {phase.title}
+            </h3>
           </div>
-          <p className="text-sm text-muted-foreground mt-0.5">{phase.purpose}</p>
+          <p className="text-xs text-muted-foreground mt-0.5">{phase.purpose}</p>
         </div>
 
-        {/* Expand icon */}
-        <ChevronDown className={`w-5 h-5 text-muted-foreground flex-shrink-0 transition-transform ${expanded ? "rotate-180" : ""}`} />
+        {/* Expand */}
+        <ChevronDown
+          className={`w-4 h-4 text-muted-foreground flex-shrink-0 transition-transform duration-300 ${
+            expanded ? "rotate-180" : ""
+          }`}
+        />
       </button>
 
       {expanded && (
-        <div className="px-5 pb-5 md:px-6 md:pb-6 border-t border-border pt-5 space-y-6">
-          {/* AI Role badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 border border-primary/20">
-            <span className="text-xs font-mono text-primary">AI Role:</span>
-            <span className="text-xs font-semibold text-foreground">{phase.aiRole}</span>
+        <div className="px-5 pb-6 md:px-6 md:pb-7 border-t border-border/50 pt-5 space-y-6 animate-in fade-in slide-in-from-top-2 duration-300">
+          {/* AI Role */}
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/8 border border-primary/15">
+            <Sparkles className="w-3 h-3 text-primary" />
+            <span className="text-[10px] font-mono text-primary tracking-wider uppercase">
+              AI Role:
+            </span>
+            <span className="text-xs font-semibold text-foreground">
+              {phase.aiRole}
+            </span>
           </div>
 
-          <p className="text-muted-foreground leading-relaxed">{phase.promptSummary}</p>
+          <p className="text-sm text-muted-foreground leading-relaxed">
+            {phase.promptSummary}
+          </p>
 
-          {/* Two columns */}
+          {/* Two-column details */}
           <div className="grid md:grid-cols-2 gap-6">
-            {/* Key Outputs */}
             <div>
-              <h4 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
-                <ArrowRight className="w-3.5 h-3.5 text-primary" />
+              <h4 className="text-xs font-semibold text-foreground mb-3 flex items-center gap-2 uppercase tracking-wider">
+                <ArrowRight className="w-3 h-3 text-primary" />
                 Key Outputs
               </h4>
               <ul className="space-y-2">
                 {phase.keyOutputs.map((output, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
-                    <span className="text-primary mt-1.5 w-1 h-1 rounded-full bg-primary flex-shrink-0" />
+                  <li
+                    key={i}
+                    className="flex items-start gap-2 text-sm text-muted-foreground"
+                  >
+                    <span className="mt-1.5 w-1 h-1 rounded-full bg-primary flex-shrink-0" />
                     {output}
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Best Practices */}
             <div>
-              <h4 className="text-sm font-semibold text-foreground mb-3 flex items-center gap-2">
-                <ArrowRight className="w-3.5 h-3.5 text-primary" />
+              <h4 className="text-xs font-semibold text-foreground mb-3 flex items-center gap-2 uppercase tracking-wider">
+                <ArrowRight className="w-3 h-3 text-chart-2" />
                 Best Practices
               </h4>
               <ul className="space-y-2">
                 {phase.bestPractices.map((practice, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground">
-                    <span className="mt-1.5 w-1 h-1 rounded-full bg-primary flex-shrink-0" />
+                  <li
+                    key={i}
+                    className="flex items-start gap-2 text-sm text-muted-foreground"
+                  >
+                    <span className="mt-1.5 w-1 h-1 rounded-full bg-chart-2 flex-shrink-0" />
                     {practice}
                   </li>
                 ))}
@@ -246,11 +353,13 @@ function PhaseCard({ phase }: { phase: Phase }) {
 
           {/* Prompt template */}
           <div>
-            <div className="flex items-center justify-between mb-2">
-              <h4 className="text-sm font-semibold text-foreground">Prompt Template</h4>
+            <div className="flex items-center justify-between mb-3">
+              <h4 className="text-xs font-semibold text-foreground uppercase tracking-wider">
+                Prompt Template
+              </h4>
               <CopyButton text={phase.promptTemplate} />
             </div>
-            <pre className="bg-secondary/70 border border-border rounded-lg p-4 text-sm font-mono text-muted-foreground overflow-x-auto leading-relaxed whitespace-pre-wrap">
+            <pre className="bg-background/80 border border-border/60 rounded-lg p-4 text-xs font-mono text-muted-foreground overflow-x-auto leading-relaxed whitespace-pre-wrap">
               {phase.promptTemplate}
             </pre>
           </div>
@@ -262,20 +371,23 @@ function PhaseCard({ phase }: { phase: Phase }) {
 
 export function PhaseCards() {
   return (
-    <section id="phases" className="py-24 px-6">
+    <section id="phases" className="py-20 md:py-28 px-6 border-t border-border/40">
       <div className="max-w-4xl mx-auto">
         <div className="text-center mb-16">
-          <p className="text-sm font-mono text-primary tracking-wider uppercase mb-3">8 Sequential Phases</p>
+          <p className="text-xs font-mono text-primary tracking-widest uppercase mb-3">
+            8 Sequential Phases
+          </p>
           <h2 className="text-3xl md:text-5xl font-bold text-foreground text-balance">
             The Prompt Stack
           </h2>
           <p className="mt-4 text-muted-foreground max-w-2xl mx-auto text-pretty leading-relaxed">
-            Each phase builds on the last. Run one prompt at a time, refine the output, 
-            then feed it into the next. Click any phase to expand the full details and prompt template.
+            Each phase builds on the last. Run one prompt at a time, refine the
+            output, then feed it into the next. Click any phase to expand the
+            full details and copy the prompt template.
           </p>
         </div>
 
-        <div className="space-y-4">
+        <div className="space-y-3">
           {phases.map((phase) => (
             <PhaseCard key={phase.step} phase={phase} />
           ))}

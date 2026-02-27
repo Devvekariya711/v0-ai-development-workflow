@@ -9,19 +9,36 @@ import { RuleSection, Footer } from "@/components/rule-and-footer"
 export default function Home() {
   return (
     <main className="min-h-screen bg-background text-foreground">
-      {/* Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border/50 bg-background/80 backdrop-blur-xl">
+      {/* Sticky navigation */}
+      <nav className="fixed top-0 left-0 right-0 z-50 border-b border-border/30 bg-background/70 backdrop-blur-2xl">
         <div className="max-w-6xl mx-auto flex items-center justify-between px-6 h-14">
-          <div className="flex items-center gap-2">
-            <div className="w-7 h-7 rounded-md bg-primary/20 flex items-center justify-center">
-              <span className="text-xs font-mono font-bold text-primary">{'>'}_</span>
+          <div className="flex items-center gap-2.5">
+            <div className="w-7 h-7 rounded-md bg-primary/15 flex items-center justify-center">
+              <span className="text-xs font-mono font-bold text-primary">
+                {">"}_
+              </span>
             </div>
-            <span className="font-bold text-foreground">Dev Playbook</span>
+            <span className="font-bold text-foreground text-sm">
+              Dev Playbook
+            </span>
           </div>
           <div className="hidden md:flex items-center gap-6">
-            <a href="#workflow" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Workflow</a>
-            <a href="#phases" className="text-sm text-muted-foreground hover:text-foreground transition-colors">Phases</a>
-            <a href="#" className="text-sm px-3 py-1.5 rounded-md bg-primary text-primary-foreground font-medium transition-colors hover:bg-primary/90">
+            <a
+              href="#workflow"
+              className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Workflow
+            </a>
+            <a
+              href="#phases"
+              className="text-xs text-muted-foreground hover:text-foreground transition-colors"
+            >
+              Phases
+            </a>
+            <a
+              href="#"
+              className="text-xs px-3.5 py-1.5 rounded-md bg-primary text-primary-foreground font-medium transition-all hover:brightness-110"
+            >
               Get Started
             </a>
           </div>

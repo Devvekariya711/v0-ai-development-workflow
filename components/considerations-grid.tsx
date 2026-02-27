@@ -1,4 +1,11 @@
-import { Scale, Gauge, Users, AlertTriangle, RefreshCw, Target } from "lucide-react"
+import {
+  Scale,
+  Gauge,
+  Users,
+  AlertTriangle,
+  RefreshCw,
+  Target,
+} from "lucide-react"
 
 const considerations = [
   {
@@ -18,7 +25,7 @@ const considerations = [
       "Server-side render critical paths, stream non-critical content",
       "Optimize images, lazy-load below-the-fold content",
       "Use database indexes and query optimization",
-      "Implement 'use cache' directives for static content",
+      "Implement cache directives for static content",
     ],
   },
   {
@@ -65,10 +72,12 @@ const considerations = [
 
 export function ConsiderationsGrid() {
   return (
-    <section className="py-24 px-6 border-t border-border">
+    <section className="py-20 md:py-28 px-6 border-t border-border/40 bg-card/20">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
-          <p className="text-sm font-mono text-primary tracking-wider uppercase mb-3">Beyond the Code</p>
+          <p className="text-xs font-mono text-primary tracking-widest uppercase mb-3">
+            Beyond the Code
+          </p>
           <h2 className="text-3xl md:text-5xl font-bold text-foreground text-balance">
             Key Considerations
           </h2>
@@ -78,24 +87,29 @@ export function ConsiderationsGrid() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
           {considerations.map((item) => {
             const Icon = item.icon
             return (
               <div
                 key={item.title}
-                className="rounded-xl border border-border bg-card p-6 transition-colors hover:border-primary/30"
+                className="rounded-xl border border-border/60 bg-card/50 p-6 transition-all duration-300 hover:border-primary/25 hover:bg-card/80"
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-9 h-9 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center">
+                  <div className="w-9 h-9 rounded-lg bg-primary/8 border border-primary/15 flex items-center justify-center">
                     <Icon className="w-4 h-4 text-primary" />
                   </div>
-                  <h3 className="font-bold text-foreground">{item.title}</h3>
+                  <h3 className="font-bold text-foreground text-sm">
+                    {item.title}
+                  </h3>
                 </div>
                 <ul className="space-y-2.5">
                   {item.points.map((point, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm text-muted-foreground leading-relaxed">
-                      <span className="mt-2 w-1 h-1 rounded-full bg-primary flex-shrink-0" />
+                    <li
+                      key={i}
+                      className="flex items-start gap-2.5 text-sm text-muted-foreground leading-relaxed"
+                    >
+                      <span className="mt-2 w-1 h-1 rounded-full bg-primary/60 flex-shrink-0" />
                       {point}
                     </li>
                   ))}

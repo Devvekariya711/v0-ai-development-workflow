@@ -1,31 +1,45 @@
+import { ArrowUp } from "lucide-react"
+
 export function RuleSection() {
   return (
-    <section className="py-24 px-6 border-t border-border">
+    <section className="py-20 md:py-28 px-6 border-t border-border/40">
       <div className="max-w-3xl mx-auto text-center">
-        <p className="text-sm font-mono text-primary tracking-wider uppercase mb-6">The Golden Rule</p>
+        <p className="text-xs font-mono text-primary tracking-widest uppercase mb-8">
+          The Golden Rule
+        </p>
 
-        <div className="space-y-6">
-          <div className="rounded-xl border border-border bg-card p-8 md:p-10">
-            <blockquote className="space-y-4 text-lg md:text-xl text-muted-foreground leading-relaxed">
-              <p>
-                If your <span className="text-foreground font-semibold">PRD</span> is weak,
-                your TRD will be confused.
-              </p>
-              <p>
-                If your <span className="text-foreground font-semibold">TRD</span> is weak,
-                your backend will suffer.
-              </p>
-              <p>
-                If your <span className="text-foreground font-semibold">structure</span> is weak,
-                AI will amplify the chaos.
-              </p>
-            </blockquote>
+        <div className="rounded-xl border border-border/60 bg-card/50 p-8 md:p-12">
+          <blockquote className="space-y-5 text-lg md:text-xl leading-relaxed">
+            <p className="text-muted-foreground">
+              If your{" "}
+              <span className="text-foreground font-semibold">PRD</span> is
+              weak,
+              <br />
+              your TRD will be confused.
+            </p>
+            <p className="text-muted-foreground">
+              If your{" "}
+              <span className="text-foreground font-semibold">TRD</span> is
+              weak,
+              <br />
+              your backend will suffer.
+            </p>
+            <p className="text-muted-foreground">
+              If your{" "}
+              <span className="text-foreground font-semibold">structure</span>{" "}
+              is weak,
+              <br />
+              AI will amplify the chaos.
+            </p>
+          </blockquote>
+
+          <div className="mt-8 pt-6 border-t border-border/40">
+            <p className="text-sm text-muted-foreground max-w-md mx-auto leading-relaxed">
+              Every great app starts with a great foundation. Invest time in
+              requirements and planning — the code writes itself when the
+              thinking is done right.
+            </p>
           </div>
-
-          <p className="text-sm text-muted-foreground max-w-xl mx-auto leading-relaxed">
-            Every great app starts with a great foundation. Invest time in requirements 
-            and planning — the code writes itself when the thinking is done right.
-          </p>
         </div>
       </div>
     </section>
@@ -34,17 +48,37 @@ export function RuleSection() {
 
 export function Footer() {
   return (
-    <footer className="border-t border-border py-10 px-6">
+    <footer className="border-t border-border/40 py-8 px-6">
       <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-2">
-          <div className="w-6 h-6 rounded bg-primary/20 flex items-center justify-center">
-            <span className="text-xs font-mono font-bold text-primary">{'>'}_</span>
+        <div className="flex items-center gap-2.5">
+          <div className="w-6 h-6 rounded-md bg-primary/15 flex items-center justify-center">
+            <span className="text-[10px] font-mono font-bold text-primary">
+              {">"}_
+            </span>
           </div>
-          <span className="font-bold text-foreground text-sm">Dev Playbook</span>
+          <span className="font-bold text-foreground text-sm">
+            Dev Playbook
+          </span>
+          <span className="text-xs text-muted-foreground/50 hidden sm:inline">
+            /
+          </span>
+          <span className="text-xs text-muted-foreground hidden sm:inline">
+            Idea to Live App Strategy
+          </span>
         </div>
-        <p className="text-sm text-muted-foreground">
-          Built with the same workflow it documents. Powered by v0.
-        </p>
+
+        <div className="flex items-center gap-4">
+          <p className="text-xs text-muted-foreground">
+            Built with the same workflow it documents.
+          </p>
+          <a
+            href="#"
+            className="w-8 h-8 rounded-md border border-border/60 bg-card/40 flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-border transition-colors"
+            aria-label="Back to top"
+          >
+            <ArrowUp className="w-3.5 h-3.5" />
+          </a>
+        </div>
       </div>
     </footer>
   )
