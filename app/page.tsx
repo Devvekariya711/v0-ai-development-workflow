@@ -62,7 +62,7 @@ export default function Home() {
               Phases
             </a>
             <a
-              href="#"
+              href="#workflow"
               className="text-xs px-3.5 py-1.5 rounded-md bg-primary text-primary-foreground font-medium transition-all hover:brightness-110"
             >
               Get Started

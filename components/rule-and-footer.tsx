@@ -1,4 +1,4 @@
-import { ArrowUp } from "lucide-react"
+import { ArrowUp, Github } from "lucide-react"
 
 export function RuleSection() {
   return (
@@ -69,8 +69,25 @@ export function Footer() {
 
         <div className="flex items-center gap-4">
           <p className="text-xs text-muted-foreground">
-            Built with the same workflow it documents.
+            Made by{" "}
+            <a
+              href="https://github.com/Devvekariya711"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary hover:underline font-medium"
+            >
+              DevVekariya
+            </a>
           </p>
+          <a
+            href="https://github.com/Devvekariya711/v0-ai-development-workflow"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-8 h-8 rounded-md border border-border/60 bg-card/40 flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-border transition-colors"
+            aria-label="View on GitHub"
+          >
+            <Github className="w-3.5 h-3.5" />
+          </a>
           <a
             href="#"
             className="w-8 h-8 rounded-md border border-border/60 bg-card/40 flex items-center justify-center text-muted-foreground hover:text-foreground hover:border-border transition-colors"

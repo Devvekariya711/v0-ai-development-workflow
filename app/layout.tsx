@@ -10,10 +10,33 @@ const jetbrainsMono = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  title: "Dev Playbook | Idea to Live App Strategy",
+  title: "Dev Playbook | From Idea to Live App in 8 Phases",
   description:
-    "A comprehensive development strategy for building any project from inception to completion. The exact prompt stack system — from PRD to deployment in 8 sequential phases.",
+    "The exact prompt stack system for AI-assisted development — from PRD to deployment in 8 sequential phases. Stop guessing, start shipping.",
   generator: "v0.app",
+  keywords: [
+    "AI development workflow",
+    "prompt engineering",
+    "dev playbook",
+    "software development strategy",
+    "PRD to deployment",
+    "v0 workflow",
+  ],
+  authors: [{ name: "DevVekariya", url: "https://github.com/Devvekariya711" }],
+  openGraph: {
+    title: "Dev Playbook | From Idea to Live App in 8 Phases",
+    description:
+      "The exact prompt stack system for AI-assisted development — from PRD to deployment in 8 sequential phases.",
+    type: "website",
+    locale: "en_US",
+    siteName: "Dev Playbook",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Dev Playbook | From Idea to Live App in 8 Phases",
+    description:
+      "The exact prompt stack system for AI-assisted development — from PRD to deployment in 8 sequential phases.",
+  },
   icons: {
     icon: [
       {
