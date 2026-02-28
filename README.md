@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://v0-ai-development-workflow.vercel.app">
+  <a href="https://ai-development-workflow.vercel.app">
     <img src="https://img.shields.io/badge/🌐_Live_Demo-Visit_Site-7c3aed?style=for-the-badge" alt="Live Demo" />
   </a>
   <a href="https://github.com/Devvekariya711/v0-ai-development-workflow">
