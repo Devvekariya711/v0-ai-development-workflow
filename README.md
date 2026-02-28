@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="public/banner.png" alt="Dev Playbook — From Idea to Live App" width="100%" />
+  <img src="public/demo-preview.png" alt="Dev Playbook — From Idea to Live App" width="100%" />
 </p>
 
 <h1 align="center">🚀 Dev Playbook</h1>
